@@ -1,0 +1,74 @@
+name: Publish packages
+
+on:
+  release:
+    types: [published]
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: "Run pnpm publish with --dry-run instead of publishing"
+        type: boolean
+        default: true
+
+permissions:
+  contents: read
+  id-token: write
+
+concurrency:
+  group: publish
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: pnpm/action-setup@v6
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: pnpm
+          registry-url: "https://registry.npmjs.org"
+      - run: pnpm install --frozen-lockfile
+      - name: Verify release tag matches workspace package versions
+        if: github.event_name == 'release'
+        env:
+          RELEASE_TAG: ${{ github.event.release.tag_name }}
+        run: |
+          node --input-type=module -e '
+            import fs from "node:fs";
+            import path from "node:path";
+            const tag = process.env.RELEASE_TAG ?? "";
+            if (!tag.startsWith("v")) {
+              throw new Error(`Expected release tag starting with "v", got "${tag}"`);
+            }
+            const expected = tag.slice(1);
+            for (const entry of fs.readdirSync("packages", { withFileTypes: true })) {
+              if (!entry.isDirectory()) continue;
+              const pkgPath = path.join("packages", entry.name, "package.json");
+              const pkg = JSON.parse(fs.readFileSync(pkgPath, "utf8"));
+              if (pkg.version !== expected) {
+                throw new Error(`${pkg.name} version "${pkg.version}" does not match release tag "${tag}"`);
+              }
+            }
+          '
+      - run: pnpm run lint
+      - run: pnpm run format:check
+      - run: pnpm run build
+      - run: pnpm run typecheck
+      - run: pnpm run test
+      - name: Publish @opengames-labs/* packages
+        env:
+          IS_DRY_RUN: ${{ github.event_name == 'workflow_dispatch' && inputs.dry_run }}
+          IS_PRERELEASE: ${{ github.event_name == 'release' && github.event.release.prerelease }}
+        run: |
+          args=(-r publish --access public --no-git-checks)
+          if [ "$IS_PRERELEASE" = "true" ]; then
+            args+=(--tag next)
+          fi
+          if [ "$IS_DRY_RUN" = "true" ]; then
+            args+=(--dry-run)
+          else
+            args+=(--provenance)
+          fi
+          pnpm "${args[@]}"

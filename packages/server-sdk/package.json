@@ -1,0 +1,41 @@
+{
+  "name": "@opengames-labs/server-sdk",
+  "version": "0.0.1",
+  "description": "OpenGames authoritative game server plugin SDK and Runtime API client",
+  "license": "AGPL-3.0",
+  "type": "module",
+  "sideEffects": false,
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist"
+  ],
+  "engines": {
+    "node": ">=22.23.3"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/opengames-labs/sdk.git",
+    "directory": "packages/server-sdk"
+  },
+  "homepage": "https://github.com/opengames-labs/sdk#readme",
+  "bugs": {
+    "url": "https://github.com/opengames-labs/sdk/issues"
+  },
+  "scripts": {
+    "build": "tsc -b",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "clean": "node -e \"import('node:fs').then(({rmSync})=>{rmSync('dist',{recursive:true,force:true});rmSync('tsconfig.tsbuildinfo',{force:true});})\""
+  },
+  "dependencies": {
+    "@opengames-labs/protocol": "workspace:*"
+  }
+}
