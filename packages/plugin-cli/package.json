@@ -1,0 +1,43 @@
+{
+  "name": "@opengames-labs/plugin-cli",
+  "version": "0.0.1",
+  "description": "CLI for validating and packing OpenGames plugin release archives",
+  "license": "AGPL-3.0",
+  "type": "module",
+  "bin": {
+    "opengames-plugin": "./dist/cli.js"
+  },
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist"
+  ],
+  "engines": {
+    "node": ">=22.23.3"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/opengames-labs/sdk.git",
+    "directory": "packages/plugin-cli"
+  },
+  "homepage": "https://github.com/opengames-labs/sdk#readme",
+  "bugs": {
+    "url": "https://github.com/opengames-labs/sdk/issues"
+  },
+  "scripts": {
+    "build": "tsc -b",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "clean": "node -e \"import('node:fs').then(({rmSync})=>{rmSync('dist',{recursive:true,force:true});rmSync('tsconfig.tsbuildinfo',{force:true});})\""
+  },
+  "dependencies": {
+    "@opengames-labs/protocol": "workspace:*"
+  }
+}
