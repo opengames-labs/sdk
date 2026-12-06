@@ -1,6 +1,6 @@
 {
   "name": "@opengames-labs/plugin-cli",
-  "version": "0.0.1",
+  "version": "0.0.2",
   "description": "CLI for validating and packing OpenGames plugin release archives",
   "license": "AGPL-3.0",
   "type": "module",
