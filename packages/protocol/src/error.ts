@@ -3,8 +3,6 @@ import { z } from "zod";
 /**
  * Canonical v1 machine-readable error codes shared across the REST API,
  * internal Runtime API, Socket.IO acknowledgements, and Host-Bridge.
- *
- * Keep this list in sync with `architecture/ARCHITECTURE.md`.
  */
 export const ERROR_CODES = [
   // Auth & RBAC
@@ -60,9 +58,9 @@ export const errorCodeSchema = z.enum(ERROR_CODES);
 export type ErrorCode = z.infer<typeof errorCodeSchema>;
 
 /**
- * Default HTTP status code for each canonical error code, aligned with
- * `architecture/ARCHITECTURE.md`. Host-Bridge codes do not traverse HTTP
- * directly but retain sensible fallback status codes.
+ * Default HTTP status code for each canonical error code. 
+ * Host-Bridge codes do not traverse HTTP directly but retain
+ * sensible fallback status codes.
  */
 export const ERROR_HTTP_STATUS: Readonly<Record<ErrorCode, number>> = {
   // Auth & RBAC
