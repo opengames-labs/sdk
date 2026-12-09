@@ -13,7 +13,7 @@ OpenGames public TypeScript contracts, Client/Server SDKs, and Plugin CLI (`AGPL
 
 ## Requirements
 
-- Node.js `>=22.23.3`
+- Node.js `>=26`
 - pnpm `12.26.0` (pinned via `packageManager`)
 
 ## Workspace Commands
