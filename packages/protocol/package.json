@@ -1,6 +1,6 @@
 {
   "name": "@opengames-labs/protocol",
-  "version": "0.0.2",
+  "version": "0.0.3",
   "description": "Versioned Zod schemas and TypeScript contracts for OpenGames",
   "license": "AGPL-3.0",
   "type": "module",

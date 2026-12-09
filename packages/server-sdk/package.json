@@ -1,6 +1,6 @@
 {
   "name": "@opengames-labs/server-sdk",
-  "version": "0.0.2",
+  "version": "0.0.3",
   "description": "OpenGames authoritative game server plugin SDK and Runtime API client",
   "license": "AGPL-3.0",
   "type": "module",
