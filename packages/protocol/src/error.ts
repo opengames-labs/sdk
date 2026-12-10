@@ -58,7 +58,7 @@ export const errorCodeSchema = z.enum(ERROR_CODES);
 export type ErrorCode = z.infer<typeof errorCodeSchema>;
 
 /**
- * Default HTTP status code for each canonical error code. 
+ * Default HTTP status code for each canonical error code.
  * Host-Bridge codes do not traverse HTTP directly but retain
  * sensible fallback status codes.
  */
