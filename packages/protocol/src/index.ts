@@ -32,3 +32,26 @@ export {
   readinessCheckStatusSchema,
   readinessResponseSchema,
 } from "./health.js";
+
+export {
+  type MatchResultRequest,
+  type MatchResultResponse,
+  type MatchSnapshotRequest,
+  type MatchSnapshotResponse,
+  matchResultRequestSchema,
+  matchResultResponseSchema,
+  matchSnapshotRequestSchema,
+  matchSnapshotResponseSchema,
+  type RuntimeGameEntry,
+  type RuntimeGamesResponse,
+  runtimeGameEntrySchema,
+  runtimeGamesResponseSchema,
+  type Sha256Digest,
+  type SingleplayerSavePutRequest,
+  type SingleplayerSavePutResponse,
+  type SingleplayerSaveResponse,
+  sha256Schema,
+  singleplayerSavePutRequestSchema,
+  singleplayerSavePutResponseSchema,
+  singleplayerSaveResponseSchema,
+} from "./runtime-api.js";

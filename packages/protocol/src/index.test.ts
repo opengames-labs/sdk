@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { PROTOCOL_VERSION, protocolVersionSchema, SDK_API_MAJOR } from "../src/index.js";
+import { PROTOCOL_VERSION, protocolVersionSchema, SDK_API_MAJOR } from "./index.js";
 
 describe("@opengames-labs/protocol", () => {
   it("exports v1 protocol and SDK major versions", () => {

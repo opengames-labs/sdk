@@ -6,7 +6,7 @@ import {
   ERROR_HTTP_STATUS,
   errorCodeSchema,
   OpenGamesError,
-} from "../src/index.js";
+} from "./index.js";
 
 describe("canonical error envelope", () => {
   it("accepts every canonical error code", () => {

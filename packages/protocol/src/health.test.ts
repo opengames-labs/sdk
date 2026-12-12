@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { healthResponseSchema, readinessResponseSchema } from "../src/index.js";
+import { healthResponseSchema, readinessResponseSchema } from "./index.js";
 
 describe("health and readiness schemas", () => {
   it("validates liveness payload", () => {
