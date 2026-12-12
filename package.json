@@ -20,6 +20,7 @@
     "check": "biome check .",
     "test": "vitest run",
     "test:watch": "vitest",
+    "version:bump": "pnpm -r exec -- npm version --no-git-tag-version",
     "clean": "pnpm -r clean"
   },
   "devDependencies": {

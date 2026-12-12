@@ -1,6 +1,6 @@
 {
   "name": "@opengames-labs/client-sdk",
-  "version": "0.0.4",
+  "version": "0.0.5",
   "description": "OpenGames browser Host-Bridge and multiplayer client SDK",
   "license": "AGPL-3.0",
   "type": "module",

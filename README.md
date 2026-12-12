@@ -20,11 +20,12 @@ OpenGames public TypeScript contracts, Client/Server SDKs, and Plugin CLI (`AGPL
 
 ```bash
 pnpm install
-pnpm run build         # Compile all packages (strict ESM + .d.ts)
-pnpm run typecheck     # Typecheck package sources and tests
-pnpm run lint          # Lint with Biome
-pnpm run format:check  # Check formatting with Biome
-pnpm run test          # Run Vitest suite across all packages
+pnpm run build               # Compile all packages (strict ESM + .d.ts)
+pnpm run typecheck           # Typecheck package sources and tests
+pnpm run lint                # Lint with Biome
+pnpm run format:check        # Check formatting with Biome
+pnpm run test                # Run Vitest suite across all packages
+pnpm run version:bump patch  # Bump all workspace packages (patch | minor | major | X.Y.Z)
 ```
 
 ## Publishing
