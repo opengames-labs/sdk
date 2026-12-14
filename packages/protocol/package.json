@@ -9,10 +9,12 @@
     ".": {
       "types": "./dist/index.d.ts",
       "import": "./dist/index.js"
-    }
+    },
+    "./schemas/*": "./schemas/*"
   },
   "files": [
-    "dist"
+    "dist",
+    "schemas"
   ],
   "engines": {
     "node": ">=26"
@@ -31,6 +33,7 @@
   },
   "scripts": {
     "build": "tsc -b",
+    "generate:schemas": "tsc -b && node scripts/generate-json-schemas.mjs && biome format --write schemas",
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
     "clean": "node -e \"import('node:fs').then(({rmSync})=>{rmSync('dist',{recursive:true,force:true});rmSync('tsconfig.tsbuildinfo',{force:true});})\""

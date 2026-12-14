@@ -8,6 +8,26 @@ export const protocolVersionSchema = z.literal(PROTOCOL_VERSION);
 export type ProtocolVersion = z.infer<typeof protocolVersionSchema>;
 
 export {
+  CATALOG_JSON_SCHEMA_URL,
+  CATALOG_SCHEMA_VERSION,
+  CATALOG_VERSION_PATTERN,
+  type Catalog,
+  type CatalogVersion,
+  catalogGameSchema,
+  catalogJsonSchema,
+  catalogSchema,
+  catalogVersionSchema,
+  catalogVersionStringSchema,
+  compareCatalogVersions,
+  type EditablePermission,
+  editablePermissionSchema,
+  type GamePermissionId,
+  type GameSchema,
+  gameIdSchema,
+  gamePermissionIdSchema,
+} from "./catalog.js";
+
+export {
   type ApiErrorBody,
   type ApiErrorEnvelope,
   apiErrorBodySchema,
@@ -23,6 +43,15 @@ export {
   OpenGamesError,
   type OpenGamesErrorOptions,
 } from "./error.js";
+
+export {
+  GAME_CLIENT_WAKE_TYPE,
+  USER_IDENTIFY_TYPE,
+  type UserIdentify,
+  userIdentifySchema,
+  type WakeSignal,
+  wakeSignalSchema,
+} from "./gameClient.js";
 
 export {
   type HealthResponse,

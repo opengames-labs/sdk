@@ -6,7 +6,7 @@
     "outDir": "dist",
     "types": ["node"]
   },
-  "include": ["src"],
+  "include": ["src", "../client-sdk/src/clientGameContext.ts"],
   "exclude": ["src/**/*.test.ts"],
   "references": [{ "path": "../protocol" }]
 }
