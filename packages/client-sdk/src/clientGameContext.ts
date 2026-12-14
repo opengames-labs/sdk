@@ -33,9 +33,7 @@ function sendWakeSignal(game_id: string): void {
  * Tells the app the game is up and resolves once the app identifies the user.
  * Rejects when the identify message comes without a port to answer on.
  */
-export function initializeGameContext(
-  schema: GameSchema,
-): Promise<GameContext> {
+export function initializeGameContext(schema: GameSchema): Promise<GameContext> {
   return new Promise((resolve, reject) => {
     function onMessage(event: MessageEvent) {
       // Only the app embedding the game may identify the user.
@@ -46,11 +44,7 @@ export function initializeGameContext(
 
       const port = event.ports[0];
       if (!port) {
-        reject(
-          new Error(
-            `${USER_IDENTIFY_TYPE} message arrived without a MessagePort`,
-          ),
-        );
+        reject(new Error(`${USER_IDENTIFY_TYPE} message arrived without a MessagePort`));
         return;
       }
       resolve({ identity: identity.data, port });
