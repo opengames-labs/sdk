@@ -1,0 +1,131 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/opengames-labs/sdk/main/packages/protocol/schemas/catalog.v1.schema.json",
+  "type": "object",
+  "properties": {
+    "$schema": {
+      "type": "string"
+    },
+    "schemaVersion": {
+      "type": "number",
+      "const": 1
+    },
+    "games": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[a-z0-9](?:[a-z0-9-]{0,62}[a-z0-9])?$",
+            "description": "Stable identifier of the game. Must match the id in the archive's manifest."
+          },
+          "name": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 100
+          },
+          "description": {
+            "type": "string",
+            "maxLength": 1000
+          },
+          "homepage": {
+            "type": "string",
+            "maxLength": 2048,
+            "pattern": "^https:\\/\\/[^/?#@\\s]+(?:[/?#]\\S*)?$"
+          },
+          "coverImage": {
+            "type": "string",
+            "maxLength": 2048,
+            "pattern": "^https:\\/\\/[^/?#@\\s]+\\/[^?#\\s]*\\.(?:[pP][nN][gG]|[jJ][pP][eE]?[gG])(?:[?#]\\S*)?$",
+            "description": "PNG or JPEG preview image, 16:10 (1280x800 recommended)."
+          },
+          "license": {
+            "type": "string",
+            "maxLength": 100,
+            "description": "SPDX license identifier."
+          },
+          "editablePermissions": {
+            "maxItems": 64,
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "pattern": "^[a-z][a-zA-Z0-9]{0,63}$",
+                  "description": "Identifier the game checks before allowing the action, such as startMatch."
+                },
+                "name": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 100,
+                  "description": "Short label shown to admins, such as Start matches."
+                },
+                "description": {
+                  "description": "What the permission lets a user do.",
+                  "type": "string",
+                  "maxLength": 500
+                }
+              },
+              "required": ["id", "name"],
+              "additionalProperties": false
+            },
+            "description": "In-game actions an instance admin can grant to individual users for this game, such as starting a match. The game receives the granted ids and decides what they unlock."
+          },
+          "versions": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "version": {
+                  "type": "string",
+                  "maxLength": 128,
+                  "pattern": "^(0|[1-9]\\d*)\\.(0|[1-9]\\d*)\\.(0|[1-9]\\d*)(?:-((?:0|[1-9]\\d*|\\d*[a-zA-Z-][0-9a-zA-Z-]*)(?:\\.(?:0|[1-9]\\d*|\\d*[a-zA-Z-][0-9a-zA-Z-]*))*))?$",
+                  "description": "Semantic version without a leading v. Must match the version in the archive's manifest."
+                },
+                "sdkApiMajor": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 9007199254740991,
+                  "description": "Major version of the OpenGames SDK API the release is built against."
+                },
+                "url": {
+                  "type": "string",
+                  "maxLength": 2048,
+                  "pattern": "^https:\\/\\/[^/?#@\\s]+(?:[/?#]\\S*)?$",
+                  "description": "HTTPS download URL of the .tgz release archive."
+                },
+                "sha256": {
+                  "type": "string",
+                  "pattern": "^[0-9a-f]{64}$",
+                  "description": "SHA-256 of the .tgz archive, lowercase hex."
+                },
+                "sizeBytes": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 9007199254740991,
+                  "description": "Exact size of the .tgz archive in bytes."
+                },
+                "publishedAt": {
+                  "type": "string",
+                  "format": "date-time",
+                  "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z))$"
+                }
+              },
+              "required": ["version", "sdkApiMajor", "url", "sha256", "sizeBytes"],
+              "additionalProperties": false
+            },
+            "description": "Released versions. A published version is immutable: its url, sha256 and sizeBytes never change."
+          }
+        },
+        "required": ["id", "name", "versions"],
+        "additionalProperties": false
+      }
+    }
+  },
+  "required": ["schemaVersion", "games"],
+  "additionalProperties": false,
+  "title": "OpenGames catalog",
+  "description": "Games and their .tgz releases that an OpenGames instance can install."
+}
