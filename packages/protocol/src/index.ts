@@ -48,7 +48,10 @@ export {
   GAME_CLIENT_WAKE_TYPE,
   USER_IDENTIFY_TYPE,
   type UserIdentify,
+  type UserTheme,
   userIdentifySchema,
+  userLocaleSchema,
+  userThemeSchema,
   type WakeSignal,
   wakeSignalSchema,
 } from "./gameClient.js";

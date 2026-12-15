@@ -6,6 +6,8 @@ const message = {
   protocolVersion: 1,
   username: "player",
   iconSrc: "https://opengames.example.com/api/v1/avatars?hash=abc&format=png&size=256",
+  locale: "en",
+  theme: "dark",
   game_permissions: ["startMatch", "modifyMaxLobbySize"],
 };
 
@@ -20,12 +22,20 @@ describe("userIdentifySchema", () => {
     expect(userIdentifySchema.safeParse({ ...message, iconSrc }).success).toBe(true);
   });
 
+  it.each(["de", "de-AT", "zh-Hant-TW"])("accepts the locale %s", (locale) => {
+    expect(userIdentifySchema.safeParse({ ...message, locale }).success).toBe(true);
+  });
+
   it.each([
     ["another type", { type: "ogl:game:client:wake" }, "type"],
     ["protocol version 2", { protocolVersion: 2 }, "protocolVersion"],
     ["an empty username", { username: "" }, "username"],
     ["a relative avatar URL", { iconSrc: "/api/v1/avatars?hash=abc" }, "iconSrc"],
     ["a javascript: avatar URL", { iconSrc: "javascript:alert(1)" }, "iconSrc"],
+    ["a missing locale", { locale: undefined }, "locale"],
+    ["a malformed locale", { locale: "en_US" }, "locale"],
+    ["a missing theme", { theme: undefined }, "theme"],
+    ["an unresolved system theme", { theme: "system" }, "theme"],
     ["a malformed permission", { game_permissions: ["start-match"] }, "game_permissions.0"],
     ["an unknown key", { email: "player@example.com" }, ""],
   ])("rejects %s", (_name, overrides, path) => {

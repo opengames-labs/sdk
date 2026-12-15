@@ -11,7 +11,7 @@ import {
 
 /** What the app sent in answer to the wake signal. */
 export interface GameContext {
-  /** The validated identify message: the user and the game permissions they were granted. */
+  /** The validated identify message: the user, their locale and theme, and their game permissions. */
   identity: UserIdentify;
   /** Private channel to the app, for every message after the handshake. */
   port: MessagePort;
