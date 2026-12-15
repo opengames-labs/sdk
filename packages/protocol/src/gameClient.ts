@@ -30,10 +30,7 @@ export type UserTheme = z.infer<typeof userThemeSchema>;
 export const userLocaleSchema = z
   .string()
   .max(35)
-  .regex(
-    /^[a-z]{2,3}(-[A-Za-z0-9]{2,8})*$/,
-    "Must be a BCP 47 language tag such as en or de-AT",
-  );
+  .regex(/^[a-z]{2,3}(-[A-Za-z0-9]{2,8})*$/, "Must be a BCP 47 language tag such as en or de-AT");
 
 /**
  * Sent by the app in answer to the wake signal, with a `MessagePort` for all further messages.
@@ -48,16 +45,12 @@ export const userIdentifySchema = z.strictObject({
     .url({ protocol: /^https?$/ })
     .max(2048)
     .describe("Absolute URL of the user's avatar image, served by the app."),
-  locale: userLocaleSchema.describe(
-    "BCP 47 tag of the language the user has the app set to.",
-  ),
+  locale: userLocaleSchema.describe("BCP 47 tag of the language the user has the app set to."),
   theme: userThemeSchema.describe("Color theme the user sees in the app."),
   game_permissions: z
     .array(gamePermissionIdSchema)
     .max(64)
-    .describe(
-      "Ids from the game's editablePermissions granted to this user; empty when none.",
-    ),
+    .describe("Ids from the game's editablePermissions granted to this user; empty when none."),
 });
 
 export type UserIdentify = z.infer<typeof userIdentifySchema>;
