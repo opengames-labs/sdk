@@ -8,6 +8,26 @@ export const protocolVersionSchema = z.literal(PROTOCOL_VERSION);
 export type ProtocolVersion = z.infer<typeof protocolVersionSchema>;
 
 export {
+  CATALOG_VERSION,
+  type Catalog,
+  type CatalogGame,
+  type CatalogPackage,
+  type CatalogRelease,
+  catalogGameSchema,
+  catalogPackageSchema,
+  catalogReleaseSchema,
+  catalogSchema,
+  GAME_ID_PATTERN,
+  type GameId,
+  gameIdSchema,
+  type HttpsUrl,
+  httpsUrlSchema,
+  SEMVER_PATTERN,
+  type Semver,
+  semverSchema,
+} from "./catalog.js";
+
+export {
   type ApiErrorBody,
   type ApiErrorEnvelope,
   apiErrorBodySchema,
@@ -32,6 +52,31 @@ export {
   readinessCheckStatusSchema,
   readinessResponseSchema,
 } from "./health.js";
+
+export {
+  embeddedSettingsSchema,
+  GAME_CAPABILITIES,
+  GAME_MODES,
+  GAME_RENDERERS,
+  type GameCapability,
+  type GameManifest,
+  type GameMode,
+  type GamePlayers,
+  type GameRenderer,
+  gameCapabilitySchema,
+  gameManifestSchema,
+  gameModeSchema,
+  gamePlayersSchema,
+  gameRendererSchema,
+  HOSTING_PROFILES,
+  type HostingProfile,
+  hostingProfileSchema,
+  MANIFEST_VERSION,
+  type ManifestClient,
+  type ManifestServer,
+  manifestClientSchema,
+  manifestServerSchema,
+} from "./manifest.js";
 
 export {
   type MatchResultRequest,

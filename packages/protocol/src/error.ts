@@ -13,9 +13,11 @@ export const ERROR_CODES = [
 
   // Validation & Packaging
   "VALIDATION_ERROR",
+  "INVALID_CATALOG",
   "INVALID_MANIFEST",
   "INVALID_ARCHIVE",
   "UNSUPPORTED_SDK_MAJOR",
+  "UNSUPPORTED_HOSTING_PROFILE",
   "DIGEST_MISMATCH",
 
   // Resources & Concurrency
@@ -69,9 +71,11 @@ export const ERROR_HTTP_STATUS: Readonly<Record<ErrorCode, number>> = {
 
   // Validation & Packaging
   VALIDATION_ERROR: 400,
+  INVALID_CATALOG: 422,
   INVALID_MANIFEST: 422,
   INVALID_ARCHIVE: 422,
   UNSUPPORTED_SDK_MAJOR: 422,
+  UNSUPPORTED_HOSTING_PROFILE: 422,
   DIGEST_MISMATCH: 422,
 
   // Resources & Concurrency
